@@ -9,7 +9,7 @@ sites. The old "Signal Gallery" theme (graphite walls, Instrument Serif, DM Mono
 The top bar (brand, Source, Bookchaowalit hub), then one h1 and a lede that states the honest
 condition: no works filed yet and no generation feed connected. While the registry is empty the
 next block is the empty state with two ways on: "See finished projects" (bookchaowalit.com) and
-"Follow the source". No fake frames, no hard-coded check dates.
+"Follow the source". No fake frames, no hard-coded check dates. Below it, two sections fill the page honestly: "How a work gets on the wall" (three numbered steps: filed, provenance checked, labelled) and "Read it from your tools" (the `list_works` MCP tool). Both go away once a work is filed.
 
 ## Works
 
