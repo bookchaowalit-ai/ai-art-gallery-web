@@ -44,7 +44,9 @@ export function GalleryView({ works }: { works: readonly GalleryWork[] }) {
         >
           Works appear here once they are filed with an image, alt text and provenance. Until then, the rest of the portfolio is on bookchaowalit.com.
         </EmptyState>
-      ) : (
+      ) : null}
+
+      {works.length === 0 ? <WhileEmpty /> : (
         <section aria-labelledby="works-title">
           <h2 id="works-title" className="rs-sr">Works</h2>
           <div className="rs-toolbar">
@@ -85,6 +87,49 @@ export function GalleryView({ works }: { works: readonly GalleryWork[] }) {
           )}
         </section>
       )}
+    </>
+  );
+}
+
+const STEPS = [
+  {
+    title: "Filed",
+    body: "The original image is kept with a checksum, and its alt text says what is in the picture, so a screen reader user sees it too.",
+  },
+  {
+    title: "Provenance checked",
+    body: "The artist or model, how the work was made and who approved showing it are recorded. A work whose source or rights are unclear waits.",
+  },
+  {
+    title: "Labelled",
+    body: "Generated samples carry a Synthetic label, so a generated picture is never passed off as a commission or a photograph.",
+  },
+] as const;
+
+/** What a visitor can still learn while the registry is empty: how works get in, and how tools read them. */
+function WhileEmpty() {
+  return (
+    <>
+      <section aria-labelledby="steps-title">
+        <div className="rs-section-head"><h2 id="steps-title">How a work gets on the wall</h2></div>
+        <ol className="ag-steps" role="list">
+          {STEPS.map((step, index) => (
+            <li key={step.title}>
+              <span className="ag-step-number" aria-hidden="true">{index + 1}</span>
+              <h3>{step.title}</h3>
+              <p>{step.body}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section aria-labelledby="tools-title" className="rs-measure">
+        <div className="rs-section-head"><h2 id="tools-title">Read it from your tools</h2></div>
+        <p className="ag-text">
+          The registry is also an MCP server. The <code>list_works</code> tool at <code>POST /api/mcp</code> returns the same works and
+          counts as this page, so an assistant never reports a work that is not on the wall. Today it answers with an empty list.
+        </p>
+      </section>
     </>
   );
 }

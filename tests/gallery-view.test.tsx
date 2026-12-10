@@ -32,6 +32,15 @@ describe("GalleryView", () => {
     act(() => root.render(<GalleryView works={[]} />));
     expect(host.querySelector(".rs-empty h2")?.textContent).toBe("No works on file yet");
     expect(host.querySelector(".rs-chip")).toBeNull();
+    expect([...host.querySelectorAll("h2")].map((h) => h.textContent)).toEqual(["No works on file yet", "How a work gets on the wall", "Read it from your tools"]);
+    expect([...host.querySelectorAll(".ag-steps h3")].map((h) => h.textContent)).toEqual(["Filed", "Provenance checked", "Labelled"]);
+    expect(host.querySelector(".ag-step-number")?.getAttribute("aria-hidden")).toBe("true");
+  });
+
+  it("drops the while-empty sections once works are filed", () => {
+    act(() => root.render(<GalleryView works={[work("a", "incoming")]} />));
+    expect(host.querySelector(".ag-steps")).toBeNull();
+    expect(host.textContent).not.toContain("Read it from your tools");
   });
 
   it("lists works as cards with lazy images, alt text, provenance and the Synthetic label", () => {
