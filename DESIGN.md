@@ -1,6 +1,6 @@
 # Design direction: AI Art Gallery, the gallery wall
 
-**Identity in one line:** a charcoal gallery wall under warm spotlights, with museum placards in serif and
+**Identity in one line:** a gallery wall (charcoal in dark, warm plaster in light) under soft spotlights, with museum placards in serif and
 empty frames already hung, waiting for the first work.
 
 Since 2026-12-11 the site keeps the shared Reader shell for structure (`app/reader-shell.css`,
@@ -14,7 +14,9 @@ Since 2026-12-11 the site keeps the shared Reader shell for structure (`app/read
 - **Jost** (variable, `next/font`): body text, buttons, chips and small-caps labels (eyebrow, tagline,
   "Frame 1" on a placard). Thai falls back to Noto Sans Thai / the system Thai font.
 
-## Palette (one theme: the wall is charcoal in light and dark colour schemes)
+## Palette (follows the visitor's colour scheme, like the shell)
+
+Dark scheme, the charcoal wall:
 
 | Token | Value | Use | Contrast |
 |---|---|---|---|
@@ -27,7 +29,20 @@ Since 2026-12-11 the site keeps the shared Reader shell for structure (`app/read
 | `--ag-placard` | `#e6e5e1` | placards (steps, work captions) | ink `#1c1c1f` 13.5:1, muted `#4a4844` 7.2:1, number `#5b4a2a` 6.8:1 |
 | `--ag-frame` | `#0c0c0e` | frame moulding | decorative |
 
-A soft warm spotlight (`--ag-light`, a radial gradient) falls on the head of the page and inside each frame.
+Light scheme, the plaster wall:
+
+| Token | Value | Use | Contrast |
+|---|---|---|---|
+| `--rs-bg` | `#f4f1ea` | the wall | — |
+| `--rs-fg` | `#1c1c1f` | text | 15.1:1 on the wall |
+| `--rs-muted` | `#57534c` | secondary text | 6.8:1 wall, 6.1:1 surface |
+| `--rs-accent` / `--rs-focus` | `#6b5220` dark brass | links, 3px focus ring | 6.5:1 wall, 5.9:1 surface |
+| `--rs-button` | `#5b4a2a` | primary button | button text `#ffffff` 8.5:1 |
+| `--rs-field-line` | `#7a7468` | control edges | 4.1:1 wall, 3.7:1 surface (UI needs 3:1) |
+| `--ag-placard` | `#ffffff` | placards (steps, work captions) | ink `#1c1c1f` 17:1, muted `#4a4844` 9.1:1, number `#5b4a2a` 8.5:1 |
+| `--ag-frame` | `#0c0c0e` | frame moulding | decorative |
+
+A soft spotlight (`--ag-light`, a radial gradient) falls on the head of the page and inside each frame.
 
 ## Signature
 
