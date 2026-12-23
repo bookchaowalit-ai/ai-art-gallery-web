@@ -20,3 +20,95 @@ html, body { margin: 0; background: var(--rs-bg); }
 .ag-steps p, .ag-text { margin: 0; color: var(--rs-muted); font-size: 16px; line-height: var(--rs-leading); overflow-wrap: anywhere; }
 .ag-text code { white-space: nowrap; padding: 1px 6px; border-radius: 6px; background: var(--rs-tag-bg); color: var(--rs-fg); font-size: .9em; }
 @media (forced-colors: active) { .ag-card, .ag-steps li { border-color: CanvasText; } .ag-step-number { border: 1px solid CanvasText; } }
+
+/*
+ * Gallery wall theme (2026-12-11): a gallery wall lit by soft spotlights, museum placards in serif, and
+ * empty frames hung while the registry is empty. It overrides the Reader shell tokens above, so the shared
+ * reader-shell.css stays a clean copy. Like the shell it follows the visitor's colour scheme: a warm plaster
+ * wall in light, a charcoal wall in dark.
+ * Contrast (WCAG), light: --rs-fg on --rs-bg 15.1; --rs-muted on --rs-bg 6.8, on --rs-surface 6.1; brass --rs-accent
+ * and --rs-focus on --rs-bg 6.5, on --rs-surface 5.9; --rs-on-button on --rs-button 8.5; --rs-tag-fg on --rs-tag-bg 6.7;
+ * control edges --rs-field-line 4.1 / 3.7 (UI needs 3:1). Placard ink on placard 17, placard muted 9.1, number 8.5.
+ * Dark: --rs-fg on --rs-bg 14.4; --rs-muted on --rs-bg 7.5, on --rs-surface 6.7; brass --rs-accent on
+ * --rs-bg 10.2, on --rs-surface 9.1; --rs-on-button on --rs-button 10.2; --rs-tag-fg on --rs-tag-bg 8.8; focus ring
+ * --rs-focus on --rs-bg 12.4; control edges --rs-field-line 4.7 / 4.2. Placard ink on placard 13.5,
+ * placard muted 7.2, placard number 6.8.
+ */
+:root {
+  --rs-bg: #f4f1ea;
+  --rs-surface: #e9e5db;
+  --rs-fg: #1c1c1f;
+  --rs-muted: #57534c;
+  --rs-line: #d3cdc0;
+  --rs-field-line: #7a7468;
+  --rs-hover: rgb(0 0 0 / 5%);
+  --rs-accent: #6b5220;
+  --rs-button: #5b4a2a;
+  --rs-button-hover: #46391f;
+  --rs-on-button: #ffffff;
+  --rs-focus: #6b5220;
+  --rs-tag-bg: #e1dccf;
+  --rs-tag-fg: #4a4844;
+  --rs-code-bg: #e9e5db;
+  --rs-code-fg: #1c1c1f;
+  --rs-quote: #6b5220;
+  --rs-font: var(--font-jost, "Jost"), "Avenir Next", "Segoe UI", "Noto Sans Thai", sans-serif;
+  --ag-serif: var(--font-cormorant, "Cormorant Garamond"), "Iowan Old Style", Georgia, serif;
+  --ag-placard: #ffffff;
+  --ag-placard-ink: #1c1c1f;
+  --ag-placard-muted: #4a4844;
+  --ag-placard-number: #5b4a2a;
+  --ag-frame: #0c0c0e;
+  --ag-canvas: #fbfaf6;
+  --ag-canvas-line: #b9b2a3;
+  --ag-light: rgb(255 255 255 / 75%);
+  --ag-shadow: rgb(60 50 30 / 24%);
+  --ag-shadow-soft: rgb(60 50 30 / 16%);
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --rs-bg: #1c1c1f; --rs-surface: #252528; --rs-fg: #efece6; --rs-muted: #b0aba3; --rs-line: #3b3b40; --rs-field-line: #8a867f;
+    --rs-hover: rgb(255 255 255 / 6%); --rs-accent: #e3c48e; --rs-button: #e3c48e; --rs-button-hover: #f0d6a6; --rs-on-button: #1c1c1f;
+    --rs-focus: #f3d9a8; --rs-tag-bg: #34332f; --rs-tag-fg: #ddd7cc; --rs-code-bg: #2c2c30; --rs-code-fg: #efece6; --rs-quote: #e3c48e;
+    --ag-placard: #e6e5e1; --ag-canvas: #19191b; --ag-canvas-line: #5f5c56; --ag-light: rgb(255 238 205 / 12%);
+    --ag-shadow: rgb(0 0 0 / 45%); --ag-shadow-soft: rgb(0 0 0 / 35%);
+  }
+}
+
+/* The wall: plaster or charcoal, with one soft spotlight falling on the head of the page. */
+.rs { background: radial-gradient(ellipse min(900px, 120%) 520px at 50% -120px, var(--ag-light), transparent 72%), var(--rs-bg); }
+.rs-top { background: color-mix(in srgb, var(--rs-bg) 88%, transparent); }
+.rs-brand { font-family: var(--ag-serif); font-size: 24px; font-weight: 600; letter-spacing: .01em; }
+.rs-brand small { font-family: var(--rs-font); font-size: 12px; font-weight: 500; letter-spacing: .16em; text-transform: uppercase; }
+.rs-nav a, .rs-plain, .rs-button, .rs-chip, .rs-skip { border-radius: 2px; }
+.rs-eyebrow { color: var(--rs-accent); font-size: 13px; font-weight: 500; letter-spacing: .2em; text-transform: uppercase; }
+.rs-head h1 { font-family: var(--ag-serif); font-size: clamp(42px, 7vw, 76px); font-weight: 600; letter-spacing: -.01em; line-height: 1; }
+.rs-lede { color: var(--rs-muted); }
+.rs-section-head h2 { font-family: var(--ag-serif); font-size: 34px; font-weight: 600; letter-spacing: 0; }
+.rs-button { padding: 0 22px; font-weight: 500; letter-spacing: .04em; }
+.rs-empty { border: 0; border-top: 1px solid var(--rs-line); border-radius: 0; background: transparent; }
+.rs-empty h2, .rs-empty strong { font-family: var(--ag-serif); font-size: 28px; }
+
+/* Signature: the empty wall. Frames hang under their own spotlight, each with a placard, until a work is filed. */
+.ag-wall { display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; padding: 8px 0 0; }
+@media (min-width: 700px) { .ag-wall { grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: end; gap: clamp(24px, 4vw, 56px); } }
+.ag-frame { display: grid; justify-items: center; gap: 18px; }
+.ag-frame:nth-child(n + 2) { display: none; }
+@media (min-width: 700px) { .ag-frame:nth-child(n + 2) { display: grid; } .ag-frame:nth-child(2) .ag-canvas { aspect-ratio: 4 / 5; } }
+.ag-canvas { position: relative; width: 100%; aspect-ratio: 5 / 4; border: 12px solid var(--ag-frame); outline: 1px solid #4d4a44; outline-offset: -13px; background: radial-gradient(ellipse 80% 70% at 50% 20%, var(--ag-light), transparent 75%), var(--ag-canvas); box-shadow: 0 22px 40px var(--ag-shadow); }
+.ag-canvas::after { content: ""; position: absolute; inset: 14%; border: 1px dashed var(--ag-canvas-line); }
+.ag-placard-label { display: grid; gap: 2px; min-width: 60%; margin: 0; padding: 10px 14px; background: var(--ag-placard); color: var(--ag-placard-ink); font-family: var(--ag-serif); font-size: 17px; font-style: italic; font-weight: 600; line-height: 1.25; text-align: left; box-shadow: 0 6px 12px var(--ag-shadow-soft); }
+.ag-placard-label small { color: var(--ag-placard-muted); font-family: var(--rs-font); font-size: 12px; font-style: normal; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; }
+
+/* Steps and work captions read as museum placards: pale card, serif title, small catalogue number. */
+.ag-steps li { gap: 6px; padding: 22px 24px 24px; border: 0; border-radius: 2px; background: var(--ag-placard); color: var(--ag-placard-ink); box-shadow: 0 10px 22px var(--ag-shadow-soft); }
+.ag-step-number { display: block; width: auto; height: auto; border-radius: 0; background: none; color: var(--ag-placard-number); font-family: var(--ag-serif); font-size: 19px; font-style: italic; font-weight: 600; }
+.ag-step-number::before { content: "No. "; }
+.ag-steps h3 { margin: 0; font-family: var(--ag-serif); font-size: 26px; font-weight: 600; }
+.ag-steps p { color: var(--ag-placard-muted); }
+.ag-card { border: 12px solid var(--ag-frame); border-radius: 0; background: var(--ag-placard); color: var(--ag-placard-ink); box-shadow: 0 22px 40px var(--ag-shadow); }
+.ag-card h3 { font-family: var(--ag-serif); font-size: 24px; font-style: italic; }
+.ag-card .rs-entry-meta, .ag-card .ag-provenance { color: var(--ag-placard-muted); }
+.ag-text code { background: var(--rs-code-bg); }
+@media (forced-colors: active) { .ag-canvas, .ag-placard-label { border: 1px solid CanvasText; } }

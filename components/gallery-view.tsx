@@ -32,6 +32,8 @@ export function GalleryView({ works }: { works: readonly GalleryWork[] }) {
         }
       />
 
+      {works.length === 0 ? <EmptyWall /> : null}
+
       {works.length === 0 ? (
         <EmptyState
           title="No works on file yet"
@@ -88,6 +90,20 @@ export function GalleryView({ works }: { works: readonly GalleryWork[] }) {
         </section>
       )}
     </>
+  );
+}
+
+/** The gallery's signature while the registry is empty: frames already hung, each waiting for a work. Decorative. */
+function EmptyWall() {
+  return (
+    <div className="ag-wall" aria-hidden="true">
+      {[1, 2, 3].map((n) => (
+        <div className="ag-frame" key={n}>
+          <div className="ag-canvas" />
+          <p className="ag-placard-label"><small>Frame {n}</small>Waiting for its first work</p>
+        </div>
+      ))}
+    </div>
   );
 }
 

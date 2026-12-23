@@ -35,11 +35,16 @@ describe("GalleryView", () => {
     expect([...host.querySelectorAll("h2")].map((h) => h.textContent)).toEqual(["No works on file yet", "How a work gets on the wall", "Read it from your tools"]);
     expect([...host.querySelectorAll(".ag-steps h3")].map((h) => h.textContent)).toEqual(["Filed", "Provenance checked", "Labelled"]);
     expect(host.querySelector(".ag-step-number")?.getAttribute("aria-hidden")).toBe("true");
+    // The empty frames are decoration: hidden from screen readers, which already hear the empty state.
+    const wall = host.querySelector(".ag-wall");
+    expect(wall?.getAttribute("aria-hidden")).toBe("true");
+    expect(wall?.querySelectorAll(".ag-frame")).toHaveLength(3);
   });
 
   it("drops the while-empty sections once works are filed", () => {
     act(() => root.render(<GalleryView works={[work("a", "incoming")]} />));
     expect(host.querySelector(".ag-steps")).toBeNull();
+    expect(host.querySelector(".ag-wall")).toBeNull();
     expect(host.textContent).not.toContain("Read it from your tools");
   });
 
