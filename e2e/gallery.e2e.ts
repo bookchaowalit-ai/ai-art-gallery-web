@@ -108,7 +108,12 @@ test.describe("missing page", () => {
 test("crawler files, the old portfolio link and security headers", async ({ request }) => {
   const robots = await (await request.get("/robots.txt")).text();
   expect(robots).toContain("Disallow: /api/");
-  expect(robots).toMatch(/User-Agent: GPTBot[\s\S]*?Disallow: \//i);
+  // GPTBot's own group (rules are separated by a blank line) refuses the whole site and allows nothing.
+  const group = robots.split(/\n\s*\n/).find((rules) => /^User-Agent: GPTBot$/im.test(rules));
+  expect(group).toBeDefined();
+  expect(group!.split("\n").filter((line) => /^(Allow|Disallow):/i.test(line))).toEqual([
+    "Disallow: /",
+  ]);
   expect(robots).toContain("Sitemap: https://ai-art-gallery.bookchaowalit.com/sitemap.xml");
   const sitemap = await (await request.get("/sitemap.xml")).text();
   expect(sitemap).toContain("<loc>https://ai-art-gallery.bookchaowalit.com</loc>");
@@ -122,5 +127,7 @@ test("crawler files, the old portfolio link and security headers", async ({ requ
     "x-content-type-options": "nosniff",
     "referrer-policy": "strict-origin-when-cross-origin",
   });
-  expect(home.headers()["content-security-policy"]).toContain("frame-ancestors 'self'");
+  expect(home.headers()["content-security-policy"]).toBe(
+    "frame-ancestors 'self' https://bookchaowalit.com https://*.bookchaowalit.com",
+  );
 });

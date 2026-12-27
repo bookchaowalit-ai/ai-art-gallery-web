@@ -24,6 +24,10 @@ export default defineConfig({
     url: `http://localhost:${port}`,
     timeout: 240_000,
     reuseExistingServer: false,
-    env: { NEXT_TELEMETRY_DISABLED: "1" },
+    env: {
+      NEXT_TELEMETRY_DISABLED: "1",
+      // The tests expect this address in robots.txt and the sitemap, whatever the machine sets.
+      NEXT_PUBLIC_SITE_URL: "https://ai-art-gallery.bookchaowalit.com",
+    },
   },
 });
