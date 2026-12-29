@@ -1,12 +1,7 @@
 import type { Metadata } from "next";
-import { Cormorant_Garamond, Jost } from "next/font/google";
+import { jost, cormorant, preloadFonts } from "./fonts";
 import "./globals.css";
 import { SITE_URL } from "@/lib/site";
-
-// The font variables sit on <html>: the gallery tokens live on :root and read them from there.
-// Jost for wall text and controls; Cormorant Garamond for titles and placards.
-const jost = Jost({ variable: "--font-jost", subsets: ["latin"], display: "swap" });
-const cormorant = Cormorant_Garamond({ variable: "--font-cormorant", subsets: ["latin"], weight: ["500", "600"], style: ["normal", "italic"], display: "swap" });
 
 const description = "An AI art gallery where every work carries its provenance. No works are filed yet.";
 
@@ -23,6 +18,7 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  preloadFonts(jost, cormorant);
   return (
     <html lang="en" className={`${jost.variable} ${cormorant.variable}`}>
       <body>{children}</body>
