@@ -11,12 +11,7 @@ function stripAiOptOut<T extends { rules?: unknown }>(result: T): T {
 }
 
 
-// next/font/google and next/og only work inside a Next build: the layout needs the CSS variable
-// names and the social card needs the element tree it would rasterise.
-vi.mock("next/font/google", () => ({
-  Jost: () => ({ variable: "font-jost-var" }),
-  Cormorant_Garamond: () => ({ variable: "font-cormorant-var" }),
-}));
+// next/og only works inside a Next build: the social card needs the element tree it would rasterise.
 vi.mock("next/og", () => ({
   ImageResponse: class {
     constructor(
@@ -92,7 +87,7 @@ describe("pages", () => {
 
   it("layout puts the Jost and Cormorant variables on <html>", () => {
     const html = renderToString(<RootLayout><main /></RootLayout>);
-    assert.ok(html.startsWith('<html lang="en" class="font-jost-var font-cormorant-var"'));
+    assert.ok(html.startsWith('<html lang="en" class="ff-jost ff-cormorant"'));
   });
 
   it("not-found keeps the top bar and footer and links back to the gallery", () => {

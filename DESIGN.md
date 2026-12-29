@@ -9,9 +9,9 @@ Since 2026-12-11 the site keeps the shared Reader shell for structure (`app/read
 
 ## Type
 
-- **Cormorant Garamond** (500/600, roman and italic, `next/font`): the brand, the h1, section titles and
+- **Cormorant Garamond** (500/600, roman and italic, `app/fonts.ts`): the brand, the h1, section titles and
   placard titles. Large sizes only (17px and up).
-- **Jost** (variable, `next/font`): body text, buttons, chips and small-caps labels (eyebrow, tagline,
+- **Jost** (variable, `app/fonts.ts`): body text, buttons, chips and small-caps labels (eyebrow, tagline,
   "Frame 1" on a placard). Thai falls back to Noto Sans Thai / the system Thai font.
 
 ## Palette (follows the visitor's colour scheme, like the shell)
